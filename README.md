@@ -38,7 +38,20 @@ Two faces, **self-hosted in `assets/fonts/`** so the site makes zero external re
 
 Both are **SIL OFL 1.1**; the licence texts sit beside the files (`OFL-Archivo.txt`, `OFL-IBM-Plex-Mono.txt`).
 
-The `@font-face` blocks are at the top of `site.css`. **Watch the path**: from `assets/css/`, `url(fonts/…)` resolves to `assets/css/fonts/` and 404s, after which the browser silently falls back to a system font — it must be `url(../fonts/…)`.
+The `@font-face` blocks are at the top of `site.css`. **Watch the path**: from `assets/css/`, `url(fonts/…)` resolves to `assets/css/`+`fonts/` and 404s, after which the browser silently falls back to a system font — it must be `url(../fonts/…)`.
+
+### The connecting-dots field
+
+The only imagery on this site is drawn in code. `assets/js/network.js` paints a canvas behind any container marked `data-network` (the hero, the page-hero, the CTA band). It is a **topology**, not noise: a few **hubs** (operators) with spokes running out to the subscribers and services around them, faint bridges between clusters, and packets travelling hub ↔ spoke. Hubs are biased right and low, so the field is dense where there is no copy and sparse under the headline.
+
+- ~30fps, ≤72 nodes per field, and it **pauses itself** when scrolled out of view or when the tab is hidden;
+- `prefers-reduced-motion: reduce` draws **one static frame** and never animates;
+- no image file, no dependency, no request — the site still makes **zero external calls**;
+- attach it to another container by adding `data-network="anything"` and including the script.
+
+It is deliberately quiet: hairlines 5–14% alpha, dots 12–46%, node drift of a few pixels per **minute**, packets taking 26–50 s to cross a route.
+
+**Verify it by measurement, not by eye.** Presence is a *diff* question: a sparse faint layer barely moves the mean luminance of a whole hero, so a mean/sd check calls a working layer "blank". The gate instead measures what fraction of pixels changed and by how much — expect roughly 1–9% changed with a peak delta of 80–110.
 
 ## Page map
 
