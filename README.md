@@ -25,6 +25,21 @@ Two notes for anyone editing this:
 - **The logo needs its light chip.** `veniso-logo.png` is a crimson wordmark, so on a dark header it sits on a small `#f6f6f8` rounded chip (the deck does the same). The footer logo is reversed to white with a CSS filter instead.
 - **`<meta name="theme-color">` is part of the theme.** It is `#111111` in every page so the browser chrome matches; a light value there makes a dark site look broken on mobile.
 
+### The red glow
+
+The identity needs a **crimson glow**, not just a crimson button. It is two pulsing radial orbs behind the hero — strong top-right, soft bottom-left — plus a third behind the CTA band, all `pointer-events:none`, clipped by their section, with `pulse-glow` (8s / 11s / 9s). `prefers-reduced-motion` stops the animation and pins the orbs at a steady opacity.
+
+### Type
+
+Two faces, **self-hosted in `assets/fonts/`** so the site makes zero external requests — no Google Fonts call, and no visitor IP handed to a third party:
+
+- **Archivo** — headings and body. A single *variable* latin file (`archivo-100900.woff2`, 35 KB) covers weights 100–900.
+- **IBM Plex Mono** — the utility layer: nav, buttons, eyebrows, tags, table headers, footer column headings — uppercase with tracking.
+
+Both are **SIL OFL 1.1**; the licence texts sit beside the files (`OFL-Archivo.txt`, `OFL-IBM-Plex-Mono.txt`).
+
+The `@font-face` blocks are at the top of `site.css`. **Watch the path**: from `assets/css/`, `url(fonts/…)` resolves to `assets/css/fonts/` and 404s, after which the browser silently falls back to a system font — it must be `url(../fonts/…)`.
+
 ## Page map
 
 | Page | File |
